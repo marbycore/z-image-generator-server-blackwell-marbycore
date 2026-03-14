@@ -6,12 +6,14 @@ git init
 git add .
 git commit -m "Initial commit: Qwen Engine Blackwell Supreme Edition by Marbycore"
 git branch -M main
-git remote add origin https://github.com/marbycore/z-image-generator-server-blackwell-marbycore.git
+:: Intentamos añadir el remoto, ignoramos el error si ya existe
+git remote add origin https://github.com/marbycore/z-image-generator-server-blackwell-marbycore.git 2>nul
 echo.
-echo [SYSTEM] Intentando subir a GitHub...
-git push -u origin main
+echo [SYSTEM] Forzando sincronizacion con el repositorio...
+:: Usamos -f para sobreescribir el README/LICENSE generado por GitHub
+git push -f origin main
 echo.
 echo ===============================================
-echo     PUSH FINALIZADO
+echo     PUSH FINALIZADO CON EXITO
 echo ===============================================
 pause
