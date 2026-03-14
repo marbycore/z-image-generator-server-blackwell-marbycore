@@ -1,0 +1,325 @@
+{
+    "last_node_id": 10,
+    "last_link_id": 9,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "UNETLoader",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                300,
+                80
+            ],
+            "widgets_values": [
+                "z_image_bf16.safetensors",
+                "fp8_e4m3fn"
+            ],
+            "order": 0,
+            "title": "Z_IMAGE_CORE (CUDA FP8)"
+        },
+        {
+            "id": 2,
+            "type": "CLIPLoader",
+            "pos": [
+                10,
+                120
+            ],
+            "size": [
+                300,
+                100
+            ],
+            "widgets_values": [
+                "qwen_3_4b.safetensors",
+                "lumina2",
+                "default"
+            ],
+            "order": 1,
+            "title": "CLIP_QWEN_FP8"
+        },
+        {
+            "id": 3,
+            "type": "VAELoader",
+            "pos": [
+                10,
+                250
+            ],
+            "size": [
+                300,
+                60
+            ],
+            "widgets_values": [
+                "ae.safetensors"
+            ],
+            "order": 2,
+            "title": "Z_VAE (BF16)"
+        },
+        {
+            "id": 4,
+            "type": "EmptyLatentImage",
+            "pos": [
+                350,
+                230
+            ],
+            "size": [
+                315,
+                100
+            ],
+            "widgets_values": [
+                1024,
+                1024,
+                1
+            ],
+            "order": 3,
+            "title": "LATENT_GENERATOR"
+        },
+        {
+            "id": 5,
+            "type": "CLIPTextEncode",
+            "pos": [
+                700,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "widgets_values": [
+                "(masterpiece, best quality:1.2), beautiful landscape, sunset over mountains, photographic style"
+            ],
+            "order": 4,
+            "title": "POSITIVE_PROMPT",
+            "inputs": [
+                {
+                    "name": "clip",
+                    "type": "CLIP",
+                    "link": 1
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "type": "CLIPTextEncode",
+            "pos": [
+                700,
+                250
+            ],
+            "size": [
+                400,
+                100
+            ],
+            "widgets_values": [
+                "low quality, blurry, distorted, text, watermark"
+            ],
+            "order": 5,
+            "title": "NEGATIVE_PROMPT",
+            "inputs": [
+                {
+                    "name": "clip",
+                    "type": "CLIP",
+                    "link": 2
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "type": "ModelSamplingAuraFlow",
+            "pos": [
+                350,
+                10
+            ],
+            "size": [
+                310,
+                60
+            ],
+            "widgets_values": [
+                3.0,
+                0
+            ],
+            "order": 6,
+            "inputs": [
+                {
+                    "name": "model",
+                    "type": "MODEL",
+                    "link": 3
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "type": "KSampler",
+            "pos": [
+                1150,
+                10
+            ],
+            "size": [
+                300,
+                470
+            ],
+            "widgets_values": [
+                42,
+                "randomize",
+                25,
+                3.5,
+                "euler",
+                "normal",
+                1.0
+            ],
+            "order": 7,
+            "inputs": [
+                {
+                    "name": "model",
+                    "type": "MODEL",
+                    "link": 4
+                },
+                {
+                    "name": "positive",
+                    "type": "CONDITIONING",
+                    "link": 5
+                },
+                {
+                    "name": "negative",
+                    "type": "CONDITIONING",
+                    "link": 6
+                },
+                {
+                    "name": "latent_image",
+                    "type": "LATENT",
+                    "link": 7
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "type": "VAEDecode",
+            "pos": [
+                1500,
+                10
+            ],
+            "size": [
+                210,
+                50
+            ],
+            "order": 8,
+            "inputs": [
+                {
+                    "name": "samples",
+                    "type": "LATENT",
+                    "link": 8
+                },
+                {
+                    "name": "vae",
+                    "type": "VAE",
+                    "link": 9
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "type": "SaveImage",
+            "pos": [
+                1750,
+                10
+            ],
+            "size": [
+                400,
+                450
+            ],
+            "widgets_values": [
+                "z_image_api"
+            ],
+            "order": 9,
+            "inputs": [
+                {
+                    "name": "images",
+                    "type": "IMAGE",
+                    "link": 10
+                }
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            2,
+            0,
+            5,
+            0,
+            "CLIP"
+        ],
+        [
+            2,
+            2,
+            0,
+            6,
+            0,
+            "CLIP"
+        ],
+        [
+            3,
+            1,
+            0,
+            7,
+            0,
+            "MODEL"
+        ],
+        [
+            4,
+            7,
+            0,
+            8,
+            0,
+            "MODEL"
+        ],
+        [
+            5,
+            5,
+            0,
+            8,
+            1,
+            "CONDITIONING"
+        ],
+        [
+            6,
+            6,
+            0,
+            8,
+            2,
+            "CONDITIONING"
+        ],
+        [
+            7,
+            4,
+            0,
+            8,
+            3,
+            "LATENT"
+        ],
+        [
+            8,
+            8,
+            0,
+            9,
+            0,
+            "LATENT"
+        ],
+        [
+            9,
+            3,
+            0,
+            9,
+            1,
+            "VAE"
+        ],
+        [
+            10,
+            9,
+            0,
+            10,
+            0,
+            "IMAGE"
+        ]
+    ]
+}

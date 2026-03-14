@@ -1,0 +1,4 @@
+# Qwen Engine Blackwell - Minimal Requirements
+requests==2.32.3
+urllib3==2.2.2
+pillow==10.4.0

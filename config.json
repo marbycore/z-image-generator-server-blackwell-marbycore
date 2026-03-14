@@ -1,0 +1,7 @@
+{
+    "comfyui_path": "%USERPROFILE%/Documents/ComfyUI_Dev",
+    "server_port": 5050,
+    "comfyui_port": 8188,
+    "workflow_file": "workflow-image_z-blackwell.json",
+    "output_prefix": "qwen_blackwell"
+}
